@@ -1,0 +1,6 @@
+version: v2
+# The newsdoc proto is a module of its own so that its import path resolves, and it is not
+# generated here: the services embed @ttab/elephant-api's newsdoc messages.
+modules:
+  - path: proto
+  - path: vendor

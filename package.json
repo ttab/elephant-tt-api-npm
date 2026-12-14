@@ -2,68 +2,34 @@
   "name": "@ttab/elephant-tt-api",
   "private": false,
   "license": "MIT",
-  "version": "0.6.1",
+  "version": "0.7.0",
+  "protoTag": "v0.9.0",
   "type": "module",
+  "description": "Connect-ES messages and service descriptors for every elephant-tt-api service.",
   "exports": {
     "./baboon": {
-      "import": {
-        "types": "./dist/baboon/index.d.mts",
-        "default": "./dist/baboon/index.mjs"
-      },
-      "require": {
-        "types": "./dist/baboon/index.d.cts",
-        "default": "./dist/baboon/index.cjs"
-      }
+      "types": "./dist/baboon/service_pb.d.ts",
+      "default": "./dist/baboon/service_pb.js"
     },
     "./eidos": {
-      "import": {
-        "types": "./dist/eidos/index.d.mts",
-        "default": "./dist/eidos/index.mjs"
-      },
-      "require": {
-        "types": "./dist/eidos/index.d.cts",
-        "default": "./dist/eidos/index.cjs"
-      }
+      "types": "./dist/eidos/service_pb.d.ts",
+      "default": "./dist/eidos/service_pb.js"
     },
     "./everysport": {
-      "import": {
-        "types": "./dist/everysport/index.d.mts",
-        "default": "./dist/everysport/index.mjs"
-      },
-      "require": {
-        "types": "./dist/everysport/index.d.cts",
-        "default": "./dist/everysport/index.cjs"
-      }
+      "types": "./dist/everysport/service_pb.d.ts",
+      "default": "./dist/everysport/service_pb.js"
     },
-    "./genai": {
-      "import": {
-        "types": "./dist/genai/index.d.mts",
-        "default": "./dist/genai/index.mjs"
-      },
-      "require": {
-        "types": "./dist/genai/index.d.cts",
-        "default": "./dist/genai/index.cjs"
-      }
+    "./intelligence": {
+      "types": "./dist/ttab/intelligence/v1/service_pb.d.ts",
+      "default": "./dist/ttab/intelligence/v1/service_pb.js"
     },
     "./ntb": {
-      "import": {
-        "types": "./dist/ntb/index.d.mts",
-        "default": "./dist/ntb/index.mjs"
-      },
-      "require": {
-        "types": "./dist/ntb/index.d.cts",
-        "default": "./dist/ntb/index.cjs"
-      }
+      "types": "./dist/ntb/service_pb.d.ts",
+      "default": "./dist/ntb/service_pb.js"
     },
     "./wires": {
-      "import": {
-        "types": "./dist/wires/index.d.mts",
-        "default": "./dist/wires/index.mjs"
-      },
-      "require": {
-        "types": "./dist/wires/index.d.cts",
-        "default": "./dist/wires/index.cjs"
-      }
+      "types": "./dist/ttab/wires/v1/service_pb.d.ts",
+      "default": "./dist/ttab/wires/v1/service_pb.js"
     },
     "./package.json": "./package.json"
   },
@@ -74,26 +40,27 @@
     "type": "git",
     "url": "https://github.com/ttab/elephant-tt-api-npm"
   },
-  "scripts": {
-    "test": "echo \"no tests\"",
-    "typecheck": "tsc --noEmit",
-    "lint": "eslint . --cache --report-unused-disable-directives --max-warnings 0",
-    "build": "pnpm run typecheck && tsdown",
-    "update": "bash scripts/update.sh",
-    "prepublishOnly": "pnpm run build"
-  },
-  "author": "",
-  "description": "",
-  "devDependencies": {
-    "@protobuf-ts/plugin": "^2.11.1",
-    "tsdown": "^0.22.14",
-    "typescript": "^6.0.3"
-  },
   "files": [
     "dist"
   ],
+  "scripts": {
+    "update": "bash scripts/update.sh",
+    "generate": "bash scripts/generate.sh",
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "lint": "eslint . --cache --report-unused-disable-directives --max-warnings 0",
+    "test": "vitest run",
+    "prepublishOnly": "pnpm run build"
+  },
   "dependencies": {
-    "@protobuf-ts/runtime": "^2.11.1",
-    "@protobuf-ts/runtime-rpc": "^2.11.1"
+    "@bufbuild/protobuf": "^2.15.0",
+    "@ttab/elephant-api": "^0.25.0"
+  },
+  "devDependencies": {
+    "@bufbuild/buf": "1.72.0",
+    "@bufbuild/protoc-gen-es": "2.15.0",
+    "@connectrpc/connect": "^2.2.0",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.0"
   }
 }
